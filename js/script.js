@@ -25,10 +25,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
     /* ============================================================
        DEPTH CAROUSEL RENDER LOOP
-       Continuously eases floatIndex toward currentIndex every frame.
-       Changing currentIndex mid-motion just moves the target — the
-       animation smoothly redirects from wherever it currently is,
-       which is what makes it interruptible instead of snapping.
        ============================================================ */
        
 function render() {
@@ -120,13 +116,7 @@ render();
     arrowLeftBig.addEventListener("click", () => go(-1));
     arrowRightBig.addEventListener("click", () => go(1));
 
-    /* KEYBOARD NAVIGATION
-       Enter/Space activate whichever arrow is currently focused (this is
-       what a real <button> gets for free — since these are divs with
-       role="button", it has to be added manually to behave the same way).
-       Left/Right arrow keys work globally, anywhere on the page, matching
-       the on-screen left/right metaphor directly — no need to Tab to the
-       arrow first. */
+    /* KEYBOARD NAVIGATION */
     [arrowLeftBig, arrowRightBig].forEach((arrowEl, i) => {
         arrowEl.addEventListener("keydown", (e) => {
             if (e.key === "Enter" || e.key === " ") {
@@ -202,10 +192,7 @@ render();
 
 console.log("SCRIPT.JS LOADED");
 
-    /* PHYSICAL DEPTH CARDS — cursor moves a light/shadow across the
-       surface via CSS custom properties (--mx, --my). Nothing ever
-       rotates; the card itself never moves except a tiny hover-lift
-       handled entirely in CSS. */
+    /* PHYSICAL DEPTH CARDS —  */
 
     function initDepthCards() {
         document.querySelectorAll('.depth-card').forEach(card => {
@@ -263,10 +250,7 @@ console.log("SCRIPT.JS LOADED");
     initGlitchTitle();
 
     /* ============================================================
-       NAVIGATION INPUT — drag (mouse) and swipe (touch) change pages.
-       Vertical touch scroll inside a panel's *-scroll wrapper still
-       works normally; only a clearly horizontal gesture on the stage
-       itself triggers a page change.
+       NAVIGATION INPUT 
        ============================================================ */
 
     stage.addEventListener('mousedown', (e) => {
@@ -293,11 +277,7 @@ console.log("SCRIPT.JS LOADED");
     const SWIPE_THRESHOLD = 50;
     const DIRECTION_LOCK_RATIO = 1.6;
 
-    /* MOUSE WHEEL SCROLLING — handled manually rather than left to native
-       browser routing. With multiple panels overlapping in real 3D depth
-       space (preserve-3d), native wheel-to-scroll targeting becomes
-       ambiguous even with pointer-events correctly set — so we take
-       direct control: whichever panel is currentIndex gets the scroll. */
+    /* MOUSE WHEEL SCROLLING  */
 
     stage.addEventListener('wheel', (e) => {
         const activePanel = panels[normalizeIndex(currentIndex)];
